@@ -1,0 +1,420 @@
+:root {
+    /* Paleta de colores naturales de jardinería */
+    --verde-musgo: #4a6741;    /* Base oscura */
+    --verde-hoja: #6b8e23;     /* Tono medio vibrante */
+    --verde-claro: #8fbc8f;    /* Tono claro/acento sutil */
+    --tierra: #8b7355;         /* Color cálido para elementos de fondo/textura */
+    --arena: #f4e4c1;          /* Color de fondo/texto claro principal */
+    --flor-acento: #d4a574;    /* Color de acento cálido/botón */
+    
+    /* Variables de Sombra y Borde */
+    --sombra-principal: 0 4px 15px rgba(74, 103, 65, 0.4);
+    --sombra-suave: 0 1px 6px rgba(0, 0, 0, 0.1);
+    --borde-principal: 2px solid var(--verde-hoja);
+    --borde-sutil: 1px solid var(--verde-claro);
+    --borde-fino: 1px solid #0000001a;
+
+    /* Variables de Diseño */
+    --redondeado-general: 12px;
+    --redondeado-pequeno: 6px;
+
+    /* Variables de Color de UI */
+    --color-fondo-principal: var(--tierra);  /* Fondo de la página será claro */
+    --color-fondo-oscuro: var(--verde-musgo);       /* Fondo del header/footer */
+    --color-texto-principal: #3a3a3a;             /* Texto oscuro, más legible */
+    --color-texto-claro: var(--arena);              /* Texto sobre fondos oscuros */
+}
+
+@font-face {
+    font-family: "Nature";
+    src: url(../fonts/Charm-Regular.ttf);
+}
+
+/* 🌿 Estilos generales y reseteo */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-texto-principal);
+    /* background-color: var(--color-fondo-principal); */
+
+    background-image: linear-gradient(var(--color-fondo-principal), #b8b8b8d8), url("../img/bg.jpg");
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+    display: flex;
+    flex-direction: column;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+/* 🌿 Estilos contenedores generales */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    
+    display: flex;
+    gap: 30px;
+    
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    
+    margin: 150px auto 50px auto;
+    padding: 0 15px;
+}
+
+/* Estilos para el layout principal */
+.container.aside {
+    flex-wrap: nowrap;
+}
+
+.container.aside > div:nth-child(1) {
+    flex-basis: 70%;
+    min-width: 300px;
+}
+
+.container.aside > div:nth-child(2) {
+    flex-basis: 30%;
+    min-width: 250px;
+    padding-top: 0;
+}
+
+/* Estilos para el layout sin aside */
+.container.no-aside {
+    flex-direction: column;
+    width: 95%;
+    max-width: 1000px;
+}
+
+.container-cont {
+    width: 100%;
+    height: auto;
+    background-color: var(--color-texto-claro);
+    
+    border-radius: var(--redondeado-general);
+    border: var(--borde-sutil);
+    box-shadow: var(--sombra-suave);
+    
+    margin: 10px 0;
+    padding: 25px;
+
+    transition: box-shadow 0.3s ease;
+}
+
+.container-cont:hover {
+    box-shadow: var(--sombra-principal);
+}
+
+/* 🌿 Estilos de textos */
+
+h1 {
+    text-align: center;
+    font-family: Nature, cursive;
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+
+    border-bottom: 3px solid var(--verde-hoja);
+    padding-bottom: 8px;
+
+    color: var(--color-texto-claro);
+    margin: 10px auto 20px auto;
+}
+
+h2 {
+    font-family: var(--font-family, sans-serif);
+    font-size: 1.5rem;
+    color: var(--verde-musgo); /* Color principal del texto */
+    border-bottom: 2px solid var(--verde-claro); /* Borde más fino */
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+    margin-top: 15px;
+}
+
+p {
+    width: 100%;
+    max-width: 75ch;
+    margin: 15px 0;
+}
+
+.s-bold {
+    font-weight: 700;
+}
+
+/* 🌿 Estilos listas */
+
+.container-cont ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.container-cont li {
+    width: 100%;
+    margin-bottom: 15px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.container-cont li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+
+    width: 20px;
+    height: 20px;
+    
+    background-image: url('../img/li-before.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+.container-cont li:hover::before {
+    transform: translateY(0px) translateX(7px) rotate(20deg);
+    opacity: 0.8;
+}
+
+.container-cont li a {
+    color: var(--verde-musgo);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.container-cont li a:hover {
+    color: var(--verde-hoja);
+    text-decoration: underline;
+}
+
+/* 🌿 Estilo del NAV */
+
+header {
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: var(--color-fondo-oscuro);
+    box-shadow: var(--sombra-principal);
+}
+
+header h1 {
+    border-bottom: none;
+    font-size: 2rem;
+    color: var(--color-texto-claro);
+    text-align: center;
+    margin: 0;
+    padding: 10px 0 5px 0;
+}
+
+header nav {
+    background-color: var(--verde-musgo);
+}
+
+header ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 15px;
+    padding: 8px 0;
+    margin: 0;
+}
+
+header li {
+    text-align: center;
+    width: auto;
+    height: auto;
+}
+
+header a {
+    display: block;
+    padding: 5px 10px;
+    color: var(--color-texto-claro);
+    font-weight: 600;
+    text-decoration: none;
+
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.3s, color 0.3s;
+}
+
+header a:hover {
+    color: var(--arena);
+    border-bottom: 2px solid var(--flor-acento);
+}
+
+/* 🌿 Estilos tablas (Galería/Datos) */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 5px;
+    margin: 20px auto;
+}
+
+table td {
+    padding: 0;
+    box-shadow: var(--sombra-principal);
+    border-radius: var(--redondeado-pequeno);
+    overflow: hidden;
+    height: 200px;
+    transition: transform 0.3s ease;
+}
+
+table td:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-principal);
+}
+
+table img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 🌿 Media Queries: Ajuste de tabla */
+@media screen and (min-width: 768px) {
+    table {
+        border-spacing: 10px;
+        table-layout: auto;
+    }
+
+    table td {
+        height: 250px;
+    }
+}
+
+/* 🌿 Estilos del formulario */
+
+form {
+    width: 100%;
+    /* max-width: 450px; */
+
+    background-color: var(--arena);
+    border-radius: var(--redondeado-general);
+    box-shadow: var(--sombra-suave);
+
+    padding: 20px;
+    /* margin: 20px auto; */
+}
+
+form > div {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--verde-musgo);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: var(--borde-fino);
+    border-radius: var(--redondeado-pequeno);
+    background-color: white;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--verde-hoja);
+    box-shadow: 0 0 0 2px rgba(107, 142, 35, 0.2);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+button[type="submit"] {
+    padding: 12px 15px;
+    background-color: var(--flor-acento);
+    color: white;
+    border: none;
+    border-radius: var(--redondeado-pequeno);
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+    background-color: #c09165;
+}
+
+button[type="submit"]:active {
+    transform: scale(0.99);
+}
+
+/* 🌿 Estilo footer */
+
+footer {
+    width: 100%;
+    
+    text-align: center;
+    
+    color: var(--color-texto-claro);
+    background-color: var(--verde-musgo);
+    
+    margin-top: auto;
+    padding: 20px 0;
+}
+
+footer p {
+    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+}
+
+footer a {
+    color: var(--flor-acento);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* 🌿 Media Queries: Ajuste del layout principal (Móvil/Tablet) */
+
+@media screen and (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 100px;
+    }
+    
+    .container.aside > div:nth-child(1), 
+    .container.aside > div:nth-child(2) {
+        flex-basis: 100%;
+        min-width: unset;
+    }
+
+    header ul {
+        flex-wrap: wrap;
+        gap: 10px 15px;
+    }
+}
